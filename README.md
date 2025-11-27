@@ -1,38 +1,46 @@
-# OGRE Cylinder Sandbox
+Spatial Kalman Interpolation
+============================
 
-A slightly richer OGRE sample that procedurally builds a 3D cylinder, animates it, and lets you tweak geometry in real time. The project is split into focused components to mirror a small, “standard” C++ application layout.
+This repository contains a small yet complete Python package that demonstrates how to fuse Kalman filtering with spatial interpolation on a 2D grid. The code builds a grid-based state, models spatial correlations through a squared exponential kernel, and assimilates irregular observations to reconstruct the underlying field.
 
-## Features
-- Procedural cylinder mesh generation (sides + caps) in `CylinderMesh`.
-- Runtime parameter edits: radius, height, segment count, wireframe toggle, auto-spin toggle, random tint.
-- Simple bobbing + spin animation to keep the mesh lively.
-- HUD overlay showing live parameters and controls.
-- Clean separation: app bootstrap, material helpers, controller, mesh builder.
+Features
+--------
+- Grid abstraction with handy utilities for reshaping between 2D and 1D representations.
+- Covariance builders for spatial priors and observation noise, with correlation normalization helpers.
+- Lightweight, fully-documented Kalman filter core (predict/update, log-likelihood, batch runs).
+- Spatial interpolator that maps irregular observations onto the grid via bilinear weighting and can process temporal sequences.
+- Synthetic data generator to create reproducible demo scenarios.
+- CLI entry point to run an end-to-end interpolation demo and visualize results.
 
-## Controls
-- `Q`/`E` — Increase/decrease radius  
-- `W`/`S` — Increase/decrease height  
-- `A`/`D` — Increase/decrease segment count (clamped to >= 3)  
-- `R` — Toggle wireframe  
-- `Space` — Toggle auto-spin  
-- `C` — Randomize diffuse color  
-- `Esc` — Quit
+Quick start
+-----------
+1. Create a virtual environment and install dependencies:
+   ```
+   python -m venv .venv && source .venv/bin/activate
+   pip install -e .
+   ```
+2. Run the demo (saves a PNG):
+   ```
+   python -m spatial_interp_kf.cli --demo --output demo.png
+   ```
+3. Explore the package:
+   - Core Kalman logic: `spatial_interp_kf/kalman.py`
+   - Spatial interpolation: `spatial_interp_kf/interpolator.py`
+   - Data generation: `spatial_interp_kf/data_generation.py`
+   - Plotting helpers: `spatial_interp_kf/plotting.py`
 
-## Build & Run
-Prereqs: CMake 3.14+, OGRE with Bites, RTShaderSystem, Overlay components available (e.g., `brew install ogre` on macOS).
+Project layout
+--------------
+- `pyproject.toml` — Project metadata and dependencies.
+- `spatial_interp_kf/` — Package source code.
+- `tests/` — Lightweight tests for covariance construction and filter steps.
 
-```bash
-mkdir -p build
-cd build
-cmake ..          # set OGRE_DIR if CMake cannot find OGREConfig.cmake
-cmake --build .
-./cylinder
-```
+Notes on methodology
+--------------------
+- The state is the field value at each grid cell. Dynamics default to identity with optional smoothing to avoid divergence.
+- Observation mapping uses bilinear weights so that off-grid measurements contribute to the four surrounding cells.
+- Covariance matrices are dense for clarity; for large grids, switch to sparse representations.
 
-## File Map
-- `CMakeLists.txt` — Build config.
-- `src/main.cpp` — Entry point.
-- `src/App.h/.cpp` — Application bootstrap, scene setup, input + frame handling, HUD wiring.
-- `src/CylinderMesh.h/.cpp` — Procedural mesh construction algorithm (ManualObject -> Mesh).
-- `src/CylinderController.h/.cpp` — Animations, live parameter changes, mesh rebuilds, wireframe mode.
-- `src/MaterialUtils.h/.cpp` — Default material creation and tinting helper.
+License
+-------
+MIT

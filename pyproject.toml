@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spatial-interp-kf"
+version = "0.1.0"
+description = "Kalman-filtered spatial interpolation demo"
+authors = [{name = "Your Name"}]
+dependencies = [
+  "numpy>=1.25",
+  "scipy>=1.11",
+  "matplotlib>=3.7"
+]
+requires-python = ">=3.9"
+
+[project.scripts]
+spatial-interp-kf = "spatial_interp_kf.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+packages = ["spatial_interp_kf"]

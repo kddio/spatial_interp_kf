@@ -1,0 +1,19 @@
+{
+  "seed": 7,
+  "observation_fraction": 0.15,
+  "noise": {
+    "process_variance": 0.001,
+    "obs_variance": 0.002,
+    "length_scale": 0.12
+  },
+  "model": {
+    "smoothing_strength": 0.03,
+    "diagonal_dominance": 0.2
+  },
+  "grid": {
+    "nx": 32,
+    "ny": 32,
+    "xlim": [0.0, 1.0],
+    "ylim": [0.0, 1.0]
+  }
+}

@@ -1,13 +1,18 @@
-# Build directories
+# Python build / env
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+env/
 build/
-cmake-build-*/
+dist/
+*.egg-info/
 
-# CMake-generated files
-CMakeFiles/
-CMakeCache.txt
-Makefile
-cmake_install.cmake
-install_manifest.txt
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
 
-# macOS artifacts
+# OS
 .DS_Store
